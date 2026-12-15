@@ -241,6 +241,38 @@ function drawQuestion(g,m){
  }));
  g.querySelector("#next").addEventListener("click",()=>{quizIndex++;drawQuestion(g,m);g.scrollIntoView({behavior:"smooth",block:"center"})});
 }
+function renderMatch(g,m){
+ selectedLeft=null;matched=[];
+ const right=m.pairs.map(x=>x[1]).sort(()=>Math.random()-.5);
+ g.innerHTML='<section class="panel" style="margin-top:25px"><div class="quiz-head"><span>BEGRIFFE ZUORDNEN</span><span id="matchCount">0 / '+m.pairs.length+' richtig</span></div><p class="question">Finde die passenden Begriffspaare.</p><p style="font-size:12px;color:var(--muted);margin-top:-8px">Ziehe einen Begriff auf die passende Erklärung – oder tippe erst den Begriff und dann die Erklärung an.</p><div class="match-grid"><div class="match-col"><div class="match-col-label">Begriffe</div><div class="match-col" id="leftCol">'+m.pairs.map((x,i)=>'<button class="match-item" draggable="true" data-left="'+i+'">'+esc(x[0])+'</button>').join('')+'</div></div><div class="match-col"><div class="match-col-label">Erklärungen</div><div class="match-col" id="rightCol">'+right.map((x,i)=>'<button class="match-item" data-right="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div></div></div><div class="match-status" id="matchStatus" aria-live="polite">Wähle einen Begriff aus oder ziehe ihn auf eine Erklärung.</div></section>';
+ const status=g.querySelector("#matchStatus");
+ function chooseLeft(b){if(b.disabled)return;g.querySelectorAll("[data-left]").forEach(x=>x.classList.remove("selected"));selectedLeft=Number(b.dataset.left);b.classList.add("selected");status.textContent="Jetzt die passende Erklärung auswählen."}
+ function chooseRight(b){
+  if(selectedLeft===null||b.disabled)return;
+  const expected=m.pairs[selectedLeft][1],chosen=b.dataset.right,lb=g.querySelector('[data-left="'+selectedLeft+'"]');
+  if(chosen===expected){markPair(lb,b)}
+  else{status.textContent="Das passt noch nicht. Versuche es erneut.";b.animate([{transform:"translateX(0)"},{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],{duration:180});lb.classList.remove("selected")}
+  selectedLeft=null;
+ }
+ function markPair(lb,rb){
+  lb.disabled=true;lb.classList.remove("selected");lb.classList.add("done");rb.disabled=true;rb.classList.add("done");
+  matched.push(Number(lb.dataset.left));points+=10;save();
+  g.querySelector("#matchCount").textContent=matched.length+" / "+m.pairs.length+" richtig";
+  status.textContent="✓ Richtig! +10 Punkte";
+  if(matched.length===m.pairs.length)finishGame(g,m,matched.length,m.pairs.length);
+ }
+ g.querySelectorAll("[data-left]").forEach(b=>{
+  b.addEventListener("click",()=>chooseLeft(b));
+  b.addEventListener("dragstart",e=>{selectedLeft=Number(b.dataset.left);b.classList.add("dragging");e.dataTransfer.setData("text/plain",b.dataset.left);e.dataTransfer.effectAllowed="move"});
+  b.addEventListener("dragend",()=>b.classList.remove("dragging"));
+ });
+ g.querySelectorAll("[data-right]").forEach(b=>{
+  b.addEventListener("click",()=>chooseRight(b));
+  b.addEventListener("dragover",e=>{if(!b.disabled){e.preventDefault();b.classList.add("drop-target")}});
+  b.addEventListener("dragleave",()=>b.classList.remove("drop-target"));
+  b.addEventListener("drop",e=>{e.preventDefault();b.classList.remove("drop-target");const idx=Number(e.dataTransfer.getData("text/plain"));selectedLeft=idx;chooseRight(b)});
+ });
+}
 function finishGame(g,m,correct,total){
  const pct=Math.round(correct/total*100);
  const box=document.createElement("section");box.className="finish show";
