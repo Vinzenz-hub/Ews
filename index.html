@@ -191,6 +191,15 @@ footer{margin-top:62px;padding-top:24px;line-height:1.9}
  .match-instruction{line-height:1.55}
 }
 
+
+.game-hub{margin:28px 0 8px;padding:24px;border:1px solid #e8eee9;border-radius:22px;background:linear-gradient(135deg,#f5f8f5,#fbfaf7);box-shadow:0 8px 26px rgba(30,55,40,.05)}
+.game-hub h2{margin:2px 0 4px}.game-hub p{margin:0;color:#66736a}.game-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.game-option{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:17px;border:1px solid #e5eae5;border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 3px 12px rgba(25,45,32,.035);transition:transform .18s,box-shadow .18s,border-color .18s}
+.game-option:hover{transform:translateY(-2px);border-color:#9bb9a5;box-shadow:0 8px 20px rgba(25,45,32,.08)}.game-option strong{font-size:15px}.game-option small{color:#737d75;font-size:12px}.game-emoji{font-size:23px;margin-bottom:3px}
+.game-panel{margin-top:24px}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.memory-card{min-height:105px;padding:12px;border:1px solid #dfe8e0;border-radius:14px;background:#f2f6f2;color:#294a36;font-weight:600;cursor:pointer;overflow-wrap:anywhere;transition:background .15s,transform .15s}
+.memory-card.revealed{background:#fff;border-color:#94b59d}.memory-card.paired{background:#e5f3e9;border-color:#8fbea0;color:#21613b;cursor:default}
+@media(max-width:700px){.game-options{grid-template-columns:repeat(2,minmax(0,1fr))}.game-hub{padding:17px}.memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.memory-card{min-height:92px}}
 </style>
 </head>
 <body>
@@ -354,22 +363,89 @@ function show(i){
  const m=modules[i], c=document.getElementById("content");
  document.getElementById("crumb").textContent="LERNMODUL "+String(i+1).padStart(2,"0")+" / "+String(modules.length).padStart(2,"0");
  let learn=m.learn.map(x=>'<div style="margin:0 0 15px"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>').join("");
- c.innerHTML='<div class="kicker">Lerneinheit · '+esc(m.duration)+'</div><h1>'+esc(m.title)+'</h1><p class="lead">'+esc(m.intro)+'</p><div class="meta"><span class="tag">Kurz erklärt</span><span class="tag">'+(m.type==="match"?"Zuordnungsspiel":"Multiple Choice")+'</span><span class="tag">LehrplanPLUS Bayern</span></div><section class="panel"><h2>Das solltest du wissen</h2>'+learn+'</section><section class="panel soft"><h3>Beispiel aus dem Unterricht</h3><p>'+esc(m.example)+'</p></section><div class="callout"><strong>Merke:</strong> '+esc(m.takeaway)+'</div><div class="actions"><button class="primary" id="startGame">Lernspiel starten →</button><span class="tag">Danach erhältst du direktes Feedback.</span></div><div id="game"></div>';
- document.getElementById("startGame").addEventListener("click",()=>startGame());
+ c.innerHTML='<div class="kicker">Lerneinheit · '+esc(m.duration)+'</div><h1>'+esc(m.title)+'</h1><p class="lead">'+esc(m.intro)+'</p><div class="meta"><span class="tag">Kurz erklärt</span><span class="tag">5 Lernspiele</span><span class="tag">LehrplanPLUS Bayern</span></div><section class="panel"><h2>Das solltest du wissen</h2>'+learn+'</section><section class="panel soft"><h3>Beispiel aus dem Unterricht</h3><p>'+esc(m.example)+'</p></section><div class="callout"><strong>Merke:</strong> '+esc(m.takeaway)+'</div><section class="game-hub"><div class="game-hub-head"><div><div class="kicker">ÜBEN UND SICHERN</div><h2>Wähle dein Lernspiel</h2><p>Jedes Spiel trainiert einen anderen Zugang zum Lernstoff. Richtige Antworten bringen Punkte.</p></div></div><div class="game-options"><button class="game-option" data-game="quiz"><span class="game-emoji">🎯</span><strong>Wissensduell</strong><small>Mehr Fragen, direktes Feedback</small></button><button class="game-option" data-game="memory"><span class="game-emoji">🧠</span><strong>Memory</strong><small>Begriffe und Erklärungen merken</small></button><button class="game-option" data-game="truefalse"><span class="game-emoji">✓?</span><strong>Richtig oder falsch</strong><small>Aussagen kritisch prüfen</small></button><button class="game-option" data-game="cloze"><span class="game-emoji">✍️</span><strong>Lückentext</strong><small>Fachbegriffe sicher anwenden</small></button><button class="game-option" data-game="match"><span class="game-emoji">↔</span><strong>Zuordnen</strong><small>Passende Inhalte verbinden</small></button><button class="game-option" data-game="case"><span class="game-emoji">🔎</span><strong>Falltraining</strong><small>Wissen auf Situationen übertragen</small></button></div></section><div id="game"></div>';
+ c.querySelectorAll("[data-game]").forEach(b=>b.addEventListener("click",()=>startGame(b.dataset.game)));
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function startGame(){
- const m=modules[current];const g=document.getElementById("game");
- if(m.type==="match")renderMatch(g,m);else renderQuiz(g,m);
+function startGame(kind){
+ const m=modules[current],g=document.getElementById("game");
+ if(kind==="match"){if(m.type==="match")renderMatch(g,m);else renderMatch(g,{pairs:m.learn});}
+ else if(kind==="memory")renderMemory(g,m);
+ else if(kind==="truefalse")renderTrueFalse(g,m);
+ else if(kind==="cloze")renderCloze(g,m);
+ else if(kind==="case")renderCase(g,m);
+ else renderQuiz(g,m);
  g.scrollIntoView({behavior:"smooth",block:"start"});
 }
+function expandedQuestions(m){
+ const base=(m.questions||[]).slice();
+ const labels=m.learn.map(x=>x[0]);
+ m.learn.forEach((item,i)=>{
+  const distractors=labels.filter((_,j)=>j!==i).slice(0,2);
+  while(distractors.length<2)distractors.push("Keine passende fachliche Zuordnung");
+  const opts=[item[0],...distractors].sort(()=>Math.random()-.5);
+  base.push({q:"Welcher Begriff passt zu dieser Erklärung? „"+item[1]+"“",a:opts,c:opts.indexOf(item[0]),e:"Richtig ist „"+item[0]+"“. "+item[1]});
+ });
+ return base;
+}
+function renderMemory(g,m){
+ const pairs=m.learn.map(x=>[x[0],x[1]]),cards=pairs.flatMap((p,i)=>[{id:i,side:0,text:p[0]},{id:i,side:1,text:p[1]}]).sort(()=>Math.random()-.5);
+ let opened=[],found=0,locked=false;
+ g.innerHTML='<section class="panel game-panel"><div class="quiz-head"><span>🧠 MEMORY</span><span id="memoryCount">0 / '+pairs.length+' Paare</span></div><p class="question">Finde zu jedem Fachbegriff die passende Erklärung.</p><div class="memory-grid">'+cards.map((c,i)=>'<button class="memory-card" data-card="'+i+'" aria-label="Verdeckte Memory-Karte">?</button>').join('')+'</div><div class="match-status" id="memoryStatus" aria-live="polite">Decke zwei Karten auf.</div></section>';
+ const buttons=[...g.querySelectorAll("[data-card]")];
+ buttons.forEach((b,i)=>b.addEventListener("click",()=>{
+  if(locked||b.classList.contains("revealed")||b.classList.contains("paired"))return;
+  const c=cards[i];b.classList.add("revealed");b.textContent=c.text;opened.push({b,c});
+  if(opened.length===2){
+   if(opened[0].c.id===opened[1].c.id&&opened[0].c.side!==opened[1].c.side){
+    opened.forEach(x=>{x.b.classList.add("paired");x.b.disabled=true});found++;points+=10;save();
+    g.querySelector("#memoryCount").textContent=found+" / "+pairs.length+" Paare";g.querySelector("#memoryStatus").textContent="Paar gefunden! +10 Punkte";opened=[];
+    if(found===pairs.length)finishGame(g,m,found,pairs.length);
+   }else{locked=true;g.querySelector("#memoryStatus").textContent="Noch nicht passend – versuche es erneut.";setTimeout(()=>{opened.forEach(x=>{x.b.classList.remove("revealed");x.b.textContent="?"});opened=[];locked=false},850)}
+  }
+ }));
+}
+function renderTrueFalse(g,m){
+ const items=m.learn.map((x,i)=>({q:"„"+x[1]+"“ – gehört diese Aussage zu „"+m.title+"“?",correct:true,why:"Die Aussage gehört zum Lerninhalt: "+x[0]+"."}));
+ if(m.learn.length>1)m.learn.forEach((x,i)=>{const other=m.learn[(i+1)%m.learn.length];items.push({q:"„"+x[1]+"“ – ist das die Erklärung für „"+other[0]+"“?",correct:false,why:"Nein. Diese Erklärung gehört zu „"+x[0]+"“."})});
+ items.sort(()=>Math.random()-.5);renderBinary(g,m,items,"RICHTIG ODER FALSCH");
+}
+function renderBinary(g,m,items,label){
+ let index=0,correct=0;
+ function draw(){
+  if(index>=items.length){finishGame(g,m,correct,items.length);return}
+  const q=items[index];g.innerHTML='<section class="panel game-panel"><div class="quiz-head"><span>'+label+'</span><span>Frage '+(index+1)+' / '+items.length+'</span></div><div class="quiz-progress"><span class="quiz-step done"></span></div><p class="question">'+esc(q.q)+'</p><div class="answers binary-answers"><button class="answer" data-binary="true">✓ Richtig</button><button class="answer" data-binary="false">✕ Falsch</button></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="actions"><button class="primary" id="next" style="display:none">Weiter →</button></div></section>';
+  g.querySelectorAll("[data-binary]").forEach(b=>b.addEventListener("click",()=>{const ok=(b.dataset.binary==="true")===q.correct;g.querySelectorAll("[data-binary]").forEach(x=>x.disabled=true);if(ok){correct++;points+=10;save()}const f=g.querySelector("#feedback");f.className="feedback show "+(ok?"good":"bad");f.textContent=(ok?"Richtig! +10 Punkte. ":"Nicht ganz. ")+q.why;g.querySelector("#next").style.display="inline-block"}));
+  g.querySelector("#next").addEventListener("click",()=>{index++;draw()});
+ }
+ draw();
+}
+function renderCloze(g,m){
+ const items=m.learn.map(x=>({q:"Ergänze den passenden Fachbegriff: „_____ – "+x[1]+"“",answer:x[0],options:[x[0],...m.learn.filter(y=>y[0]!==x[0]).map(y=>y[0]).slice(0,2)]}));
+ items.forEach(x=>x.options.sort(()=>Math.random()-.5));renderChoiceSet(g,m,items,"LÜCKENTEXT");
+}
+function renderCase(g,m){
+ const q={q:""+m.example,a:["Die Situation fachlich analysieren, passendes Wissen auswählen und die Entscheidung begründen.","Nur die Definition auswendig wiederholen.","Ohne Kriterien spontan entscheiden."],c:0,e:"Das Fallbeispiel verlangt, Fachwissen auf eine konkrete Situation anzuwenden und die Lösung sachlich zu begründen."};
+ renderChoiceSet(g,m,[q],"FALLTRAINING");
+}
+function renderChoiceSet(g,m,items,label){
+ let index=0,correct=0;
+ function draw(){
+  if(index>=items.length){finishGame(g,m,correct,items.length);return}
+  const q=items[index],opts=q.options||q.a;
+  g.innerHTML='<section class="panel game-panel"><div class="quiz-head"><span>'+label+'</span><span>Aufgabe '+(index+1)+' / '+items.length+'</span></div><p class="question">'+esc(q.q)+'</p><div class="answers">'+opts.map((a,j)=>'<button class="answer" data-choice="'+j+'">'+esc(a)+'</button>').join('')+'</div><div id="feedback" class="feedback" aria-live="polite"></div><div class="actions"><button class="primary" id="next" style="display:none">Weiter →</button></div></section>';
+  g.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{const chosen=Number(b.dataset.choice),answer=q.answer||q.a[q.c],ok=opts[chosen]===answer;g.querySelectorAll("[data-choice]").forEach((x,j)=>{x.disabled=true;if(opts[j]===answer)x.classList.add("correct");else if(j===chosen)x.classList.add("wrong")});if(ok){correct++;points+=10;save()}const f=g.querySelector("#feedback");f.className="feedback show "+(ok?"good":"bad");f.textContent=(ok?"Richtig! +10 Punkte. ":"Noch nicht richtig. Lösung: "+answer+". ")+(q.why||q.e||"");g.querySelector("#next").style.display="inline-block"}));
+  g.querySelector("#next").addEventListener("click",()=>{index++;draw()});
+ }
+ draw();
+}
 function renderQuiz(g,m){
- quizIndex=0;quizCorrect=0;drawQuestion(g,m);
+ quizIndex=0;quizCorrect=0;m._activeQuestions=expandedQuestions(m);drawQuestion(g,m);
 }
 function drawQuestion(g,m){
- if(quizIndex>=m.questions.length){finishGame(g,m,quizCorrect,m.questions.length);return}
- const q=m.questions[quizIndex],letters=["A","B","C","D"];
- g.innerHTML='<section class="panel" style="margin-top:25px"><div class="quiz-head"><span>WISSENSCHECK</span><span>Frage '+(quizIndex+1)+' / '+m.questions.length+'</span></div><div class="quiz-progress">'+m.questions.map((_,i)=>'<span class="quiz-step '+(i<=quizIndex?'done':'')+'"></span>').join('')+'</div><p class="question">'+esc(q.q)+'</p><div class="answers">'+q.a.map((a,j)=>'<button class="answer" data-answer="'+j+'"><span class="answer-key">'+letters[j]+'</span><span>'+esc(a)+'</span></button>').join('')+'</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="primary" id="next" style="display:none">Nächste Frage →</button></div></section>';
+ const questions=m._activeQuestions||m.questions;if(quizIndex>=questions.length){finishGame(g,m,quizCorrect,questions.length);return}
+ const q=questions[quizIndex],letters=["A","B","C","D"];
+ g.innerHTML='<section class="panel" style="margin-top:25px"><div class="quiz-head"><span>WISSENSCHECK</span><span>Frage '+(quizIndex+1)+' / '+questions.length+'</span></div><div class="quiz-progress">'+questions.map((_,i)=>'<span class="quiz-step '+(i<=quizIndex?'done':'')+'"></span>').join('')+'</div><p class="question">'+esc(q.q)+'</p><div class="answers">'+q.a.map((a,j)=>'<button class="answer" data-answer="'+j+'"><span class="answer-key">'+letters[j]+'</span><span>'+esc(a)+'</span></button>').join('')+'</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="primary" id="next" style="display:none">Nächste Frage →</button></div></section>';
  g.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{
   if(g.querySelector("[data-answer]:disabled"))return;
   const chosen=Number(b.dataset.answer),ok=chosen===q.c;
@@ -377,7 +453,7 @@ function drawQuestion(g,m){
   if(ok){quizCorrect++;points+=10;save()}
   const f=g.querySelector("#feedback");f.className="feedback show "+(ok?"good":"bad");
   f.innerHTML='<strong>'+(ok?"Richtig! +10 Punkte":"Nicht ganz – richtige Antwort: "+letters[q.c])+'</strong><br>'+esc(q.e);
-  const next=g.querySelector("#next");next.style.display="inline-block";next.textContent=quizIndex===m.questions.length-1?"Ergebnis anzeigen →":"Nächste Frage →";
+  const next=g.querySelector("#next");next.style.display="inline-block";next.textContent=quizIndex===questions.length-1?"Ergebnis anzeigen →":"Nächste Frage →";
  }));
  g.querySelector("#next").addEventListener("click",()=>{quizIndex++;drawQuestion(g,m);g.scrollIntoView({behavior:"smooth",block:"center"})});
 }
