@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Sachkompetenz – Lernraum</title>
+<style>
+:root{--ink:#17212b;--muted:#66727e;--line:#e6eaee;--soft:#f5f7f8;--accent:#245b49;--accent-soft:#eaf2ee;--good:#176b43;--bad:#a43b35;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:16px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}a{color:var(--accent)}
+.shell{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
+aside{border-right:1px solid var(--line);padding:28px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:#fff}
+.brand{font-size:15px;font-weight:750;letter-spacing:.02em;margin:0 10px 5px}.brand-sub{font-size:12px;color:var(--muted);margin:0 10px 28px}
+.nav-label{font-size:10px;font-weight:750;color:#89939c;text-transform:uppercase;letter-spacing:.12em;margin:0 10px 9px}
+nav{display:grid;gap:5px}.nav-btn{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;color:#45515c;font-size:14px;display:flex;align-items:center;gap:11px}
+.nav-btn:hover{background:var(--soft)}.nav-btn.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.nav-num{font-size:11px;color:#89939c;width:18px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 10px 0;color:var(--muted);font-size:12px}
+.progress-line{height:5px;background:#edf0f2;border-radius:10px;overflow:hidden;margin:9px 0 5px}.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+main{width:min(920px,100%);padding:48px clamp(22px,6vw,84px) 80px;margin:0 auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:42px;color:var(--muted);font-size:13px}
+.kicker{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);margin-bottom:10px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.04em;margin:0 0 14px;font-weight:760}
+.lead{font-size:18px;line-height:1.55;color:#53616d;max-width:720px;margin:0 0 30px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 34px}.tag{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:#5f6b75}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:23px 25px;margin:18px 0;background:#fff}
+.panel.soft{background:var(--soft);border-color:transparent}.panel h2{font-size:19px;letter-spacing:-.02em;margin:0 0 10px}.panel h3{font-size:15px;margin:0 0 7px}.panel p{margin:7px 0;color:#46535e}.panel ul{margin:9px 0 0;padding-left:21px;color:#46535e}.panel li{margin:5px 0}
+.callout{border-left:3px solid var(--accent);padding:10px 15px;background:var(--accent-soft);border-radius:0 9px 9px 0;margin:17px 0;color:#294c3d}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:27px}
+.primary,.secondary{border-radius:10px;padding:10px 17px;border:1px solid var(--accent);font-weight:650;font-size:14px}
+.primary{background:var(--accent);color:white}.primary:hover{background:#194735}.secondary{background:white;color:var(--accent)}.secondary:hover{background:var(--accent-soft)}
+.quiz-head{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:12px;margin-bottom:12px}
+.question{font-size:20px;line-height:1.4;font-weight:700;margin:0 0 17px}
+.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);background:#fff;text-align:left;border-radius:10px;padding:12px 14px;color:#26333d;transition:.15s}
+.answer:hover:not(:disabled){border-color:#9bb8a9;background:#f8fbf9}.answer.correct{border-color:#8bbca0;background:#eff8f2;color:#155d39}.answer.wrong{border-color:#d6a09b;background:#fff4f3;color:#8f302b}.answer:disabled{cursor:default}
+.feedback{margin-top:13px;padding:12px 14px;border-radius:9px;background:var(--soft);font-size:14px;display:none}.feedback.show{display:block}.feedback.good{background:#eff8f2;color:#155d39}.feedback.bad{background:#fff4f3;color:#8f302b}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.match-col{display:grid;gap:8px}.match-item{border:1px solid var(--line);border-radius:9px;padding:11px 12px;text-align:left;background:white;font-size:14px;min-height:52px}.match-item.selected{border-color:var(--accent);background:var(--accent-soft)}.match-item.done{border-color:#b8d5c3;background:#f1f8f3;color:#356349}.match-item:disabled{cursor:default}
+.match-status{font-size:13px;color:var(--muted);margin-top:12px}
+.finish{display:none;margin-top:22px;border:1px solid #cfe2d5;background:#f2f8f4;border-radius:12px;padding:18px}.finish.show{display:block}.finish strong{color:var(--good)}
+footer{margin-top:55px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:#7a858e}
+.mobile-head{display:none}
+@media(max-width:760px){.shell{display:block}aside{position:relative;height:auto;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}.brand-sub{margin-bottom:13px}.nav-label{display:none}nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav-btn{white-space:nowrap;flex:0 0 auto;padding:8px 10px}.nav-num{display:none}.side-bottom{display:none}main{padding:30px 19px 55px}.topline{margin-bottom:28px}.panel{padding:18px}.match-grid{gap:9px}.match-item{font-size:12px;padding:9px 8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand">LERNRAUM / SACHKOMPETENZ</div>
+  <div class="brand-sub">Mittelschule · Bayern</div>
+  <div class="nav-label">Lernpfad</div>
+  <nav id="navigation" aria-label="Lernmodule"></nav>
+  <div class="side-bottom">
+    <div><strong id="progressText">0 von 6 Modulen</strong><span style="float:right" id="progressPercent">0 %</span></div>
+    <div class="progress-line"><div class="progress-fill" id="progressFill"></div></div>
+    Dein Lernstand wird auf diesem Gerät gespeichert.
+  </div>
+</aside>
+<main>
+  <div class="topline"><span id="crumb">DEIN LERNPFAD</span><span id="scoreTop">0 Punkte</span></div>
+  <div id="content" aria-live="polite"></div>
+  <footer>
+    Fachliche Grundlage: LehrplanPLUS Bayern – Fachprofile Technik, Sport sowie Wirtschaft und Kommunikation.
+    <br><a href="https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/t" target="_blank" rel="noopener">Technik</a> ·
+    <a href="https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/sport" target="_blank" rel="noopener">Sport</a> ·
+    <a href="https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/wik/wirtschaft_und_kommunikation" target="_blank" rel="noopener">Wirtschaft und Kommunikation</a>
+    <br><span>Hinweis: „Sachkompetenz“ wird hier fachübergreifend als Wissen, Verstehen, Anwenden und Beurteilen erschlossen. Die Fachprofile verwenden jeweils eigene Kompetenzstrukturmodelle.</span>
+  </footer>
+</main>
+</div>
+<script>
+const modules = [
+{
+ id:"grundlagen", title:"Sachkompetenz verstehen", short:"Grundlagen", type:"quiz", duration:"5 Min.",
+ intro:"Sachkompetenz bedeutet mehr, als Fakten auswendig zu kennen. Entscheidend ist, fachliches Wissen zu verstehen und in konkreten Situationen sinnvoll einzusetzen.",
+ learn:[
+  ["Definition","Sachkompetenz ist die Fähigkeit, fachbezogenes Wissen und Verständnis zu erwerben, zu ordnen, in Zusammenhänge einzuordnen und zur Lösung konkreter Aufgaben anzuwenden."],
+  ["Wissen und Verstehen","Fachbegriffe, Regeln und Verfahren kennen – und erklären können, warum sie gelten oder wie sie zusammenhängen."],
+  ["Anwenden und beurteilen","Wissen in einer Handlungssituation nutzen, Lösungen vergleichen, Entscheidungen fachlich begründen und Ergebnisse anhand von Kriterien prüfen."],
+  ["Transfer","Gelerntes auf eine neue oder veränderte Situation übertragen."]
+ ],
+ example:"Eine Schülerin kann nicht nur die Eigenschaften von Holz aufzählen. Sie wählt für ein Werkstück eine geeignete Holzart aus und begründet ihre Entscheidung mit Stabilität und Bearbeitbarkeit.",
+ takeaway:"Sachkompetenz zeigt sich, wenn Lernende fachliches Wissen erklären, anwenden und begründet beurteilen können.",
+ questions:[
+  {q:"Welche Aussage beschreibt Sachkompetenz am treffendsten?",a:["Fachbegriffe möglichst schnell auswendig aufsagen.","Fachwissen verstehen, anwenden und Entscheidungen begründen.","In einer Gruppe immer die Leitung übernehmen."],c:1,e:"Sachkompetenz verbindet Wissen und Verständnis mit fachgerechter Anwendung und Beurteilung."},
+  {q:"Eine Schülerin wählt einen Werkstoff und erklärt ihre Wahl mit dessen Eigenschaften. Was zeigt sie?",a:["Sachkompetenz","Nur Sozialkompetenz","Ausschließlich Selbstkompetenz"],c:0,e:"Sie nutzt fachliches Wissen über Werkstoffe, um eine begründete Entscheidung zu treffen."},
+  {q:"Was ist ein Beispiel für Transfer?",a:["Eine Definition wortgleich wiederholen.","Eine bekannte Regel auf eine neue Situation anwenden.","Ein Arbeitsblatt ungelesen abgeben."],c:1,e:"Transfer bedeutet, Gelerntes auf andere oder neue Situationen zu übertragen."}
+ ]
+},
+{
+ id:"dimensionen",title:"Kompetenzdimensionen",short:"Dimensionen",type:"match",duration:"4 Min.",
+ intro:"Sachkompetenz steht nicht isoliert. Im pädagogischen Zusammenhang wird sie häufig gemeinsam mit Methoden-, Sozial- und Selbstkompetenz betrachtet. In realen Lernsituationen greifen diese Dimensionen ineinander.",
+ learn:[
+  ["Sachkompetenz","Fachwissen verstehen und sachgerecht anwenden."],
+  ["Methodenkompetenz","Systematische Vorgehensweisen und Lernmethoden nutzen."],
+  ["Sozialkompetenz","Mit anderen kooperieren und kommunizieren."],
+  ["Selbstkompetenz","Das eigene Handeln steuern und reflektieren."]
+ ],
+ example:"Bei einem Gruppenprojekt plant ein Schüler den Arbeitsweg (Methodenkompetenz), erklärt die Materialeigenschaften (Sachkompetenz), stimmt sich mit dem Team ab (Sozialkompetenz) und überprüft den eigenen Beitrag (Selbstkompetenz).",
+ takeaway:"Die Kompetenzdimensionen ergänzen sich. Für die fachliche Qualität einer Lösung ist Sachkompetenz zentral.",
+ pairs:[
+  ["Sachkompetenz","Fachwissen anwenden"],
+  ["Methodenkompetenz","Systematisch vorgehen"],
+  ["Sozialkompetenz","Mit anderen kooperieren"],
+  ["Selbstkompetenz","Eigenes Handeln reflektieren"]
+ ]
+},
+{
+ id:"technik",title:"Sachkompetenz in Technik",short:"Technik",type:"quiz",duration:"6 Min.",
+ intro:"Im Wahlpflichtfach Technik werden technische Alltags- und Berufsfragen praktisch bearbeitet. Wissen über Materialien, Werkzeuge und Verfahren wird mit Planen, Konstruieren, Herstellen und Bewerten verbunden.",
+ learn:[
+  ["LehrplanPLUS: Prozessbezogene Kompetenzen","Anwenden und Nutzen, Beurteilen, Kommunizieren sowie Konstruieren und Herstellen."],
+  ["Gegenstandsbereiche","Technische Kommunikation, Konstruktion und Produktion, Berufsorientierung sowie mediale Grundbildung."],
+  ["Fachwissen","Werkstoffe wie Holz, Metall und Kunststoff; Werkzeuge und Maschinen; technische Zeichnungen; Fertigungsverfahren; Arbeits- und Gesundheitsschutz."],
+  ["Vollständige Handlung","Informieren, planen und entscheiden, durchführen, kontrollieren und auswerten."]
+ ],
+ example:"Beim Bau einer Holzbox wählen Lernende Material und Verbindung, erstellen eine Skizze, planen die Arbeitsschritte, fertigen das Produkt und prüfen Maßhaltigkeit und Stabilität.",
+ takeaway:"Sachkompetenz in Technik zeigt sich, wenn technische Entscheidungen fachlich begründet und Werkstücke sachgerecht hergestellt und geprüft werden.",
+ questions:[
+  {q:"Welche Abfolge entspricht dem Modell der vollständigen Handlung?",a:["Fertigen – weglegen – vergessen – bewerten.","Informieren – planen/entscheiden – durchführen – kontrollieren/auswerten.","Bewerten – raten – fertigen – beginnen."],c:1,e:"Das Fachprofil Technik beschreibt diese Phasen als Grundlage realitäts- und problembezogenen Lernens."},
+  {q:"Welche Kriterien passen zur Beurteilung eines Werkstücks?",a:["Stabilität, Funktion und Maßhaltigkeit.","Nur die Lieblingsfarbe der Lehrkraft.","Die Geschwindigkeit ohne Blick auf die Qualität."],c:0,e:"Technische Produkte werden anhand sachbezogener Kriterien beurteilt, etwa Funktion, Stabilität und Genauigkeit."},
+  {q:"Welche Aussage zum Arbeitsschutz ist fachlich richtig?",a:["Sicherheitsregeln gelten nur bei Prüfungen.","Werkzeuge und Maschinen werden sach- und sicherheitsgerecht verwendet.","Schutzmaßnahmen sind freiwillig, wenn man Erfahrung hat."],c:1,e:"Der sach- und sicherheitsgerechte Umgang mit Werkzeugen, Maschinen und Materialien gehört zum fachlichen Handeln."}
+ ]
+},
+{
+ id:"sport",title:"Sachkompetenz in Sport",short:"Sport",type:"quiz",duration:"6 Min.",
+ intro:"Im Fach Sport sind Bewegung und Wissen miteinander verbunden. Sachkompetenz wird sichtbar, wenn Lernende Regeln, Bewegungsmerkmale, Trainings- und Gesundheitswissen verstehen und in Bewegungssituationen berücksichtigen.",
+ learn:[
+  ["Kompetenzstruktur","Der LehrplanPLUS verbindet prozessbezogene Kompetenzen mit inhaltsbezogenen Kompetenzen in vier Gegenstandsbereichen."],
+  ["Gegenstandsbereiche","Sportliche Handlungsfelder; Gesundheit und Fitness; Freizeit und Umwelt; Fairness, Kooperation und Selbstkompetenz."],
+  ["Prozessbezogene Kompetenzen","Leisten; Gestalten; Spielen; Wahrnehmen, analysieren und bewerten; Entscheiden, handeln und verantworten; Kooperieren, kommunizieren und präsentieren."],
+  ["Fachwissen","Regeln, Bewegungsmerkmale, Taktik, Belastung, Aufwärmen, Regeneration und Verletzungsprävention."]
+ ],
+ example:"Im Basketball erklären Lernende die Schrittregel, erkennen eine freie Passoption und begründen, warum ein Pass in dieser Spielsituation sinnvoller ist als ein Dribbling.",
+ takeaway:"Sachkompetenz im Sport ist mehr als motorisches Können: Sie umfasst auch das Verstehen, Analysieren und begründete Entscheiden.",
+ questions:[
+  {q:"Welche Aussage beschreibt Sachkompetenz im Sport?",a:["Nur möglichst schnell laufen können.","Regeln und Bewegungsabläufe verstehen und Entscheidungen begründen.","Immer gewinnen, unabhängig von Regeln."],c:1,e:"Zum fachlichen Verständnis gehören Regeln, Bewegung, Gesundheit und begründete Entscheidungen."},
+  {q:"Welche vier Gegenstandsbereiche nennt das Fachprofil Sport?",a:["Mathematik, Sprache, Kunst und Musik.","Sportliche Handlungsfelder; Gesundheit und Fitness; Freizeit und Umwelt; Fairness/Kooperation/Selbstkompetenz.","Aufwärmen, Pause, Wettkampf und Zeugnis."],c:1,e:"Diese vier Bereiche sind im Kompetenzstrukturmodell Sport des LehrplanPLUS ausgewiesen."},
+  {q:"Ein Schüler erklärt, warum Aufwärmen vor Belastung sinnvoll ist. Das ist vor allem …",a:["fachbezogenes Gesundheitswissen.","eine reine Organisationsaufgabe.","nur eine soziale Fähigkeit."],c:0,e:"Er nutzt Wissen über Belastung und körperliche Vorbereitung."}
+ ]
+},
+{
+ id:"wik",title:"Sachkompetenz in WiK",short:"WiK",type:"match",duration:"6 Min.",
+ intro:"Wirtschaft und Kommunikation verbindet digitale, kaufmännische und berufliche Anforderungen. Sachkompetenz bedeutet, Informationen und digitale Werkzeuge zielgerichtet zu nutzen und wirtschaftliche oder berufliche Situationen fachlich zu verstehen.",
+ learn:[
+  ["LehrplanPLUS: Prozessbezogene Kompetenzen","Handeln, Analysieren, Kommunizieren und Beurteilen."],
+  ["Gegenstandsbereiche","Mediale Grundbildung, kaufmännische Grundbildung, Kommunikation und Information sowie Berufsorientierung."],
+  ["Fachwissen","Textverarbeitung, Tabellenkalkulation, Präsentation, Informationsrecherche, Datenschutz, kaufmännische Grundlagen und berufliche Kommunikation."],
+  ["Beruflicher Transfer","Stellenanzeigen auswerten, Bewerbungsunterlagen erstellen und digitale Arbeitsabläufe organisieren."]
+ ],
+ example:"Bei einer Bewerbung gleichen Lernende die Anforderungen einer Stellenanzeige mit eigenen Fähigkeiten ab, erstellen passende Unterlagen und prüfen Vollständigkeit, Verständlichkeit und Datenschutz.",
+ takeaway:"Sachkompetenz in WiK zeigt sich in der fachgerechten Auswahl und Nutzung digitaler Werkzeuge sowie in der begründeten Bearbeitung beruflicher und wirtschaftlicher Aufgaben.",
+ pairs:[
+  ["Handeln","Situationen aktiv bewältigen"],
+  ["Analysieren","Sachverhalte strukturieren"],
+  ["Kommunizieren","Fach- und adressatengerecht austauschen"],
+  ["Beurteilen","Entscheidungen kriteriengeleitet bewerten"]
+ ]
+},
+{
+ id:"transfer",title:"Wissen übertragen",short:"Transfer",type:"quiz",duration:"5 Min.",
+ intro:"Kompetenzorientierte Aufgaben verlangen, dass Wissen in realitätsnahen Situationen genutzt wird. Die Lernenden sollen nicht nur reproduzieren, sondern Zusammenhänge erkennen und ihre Entscheidungen erklären.",
+ learn:[
+  ["Problemorientierung","Eine Aufgabe stellt eine nachvollziehbare fachliche Herausforderung dar."],
+  ["Anwendung","Lernende wählen passendes Wissen und geeignete Verfahren aus."],
+  ["Begründung","Die Entscheidung wird mit Fachbegriffen, Regeln oder Kriterien erklärt."],
+  ["Reflexion","Ergebnis und Vorgehen werden geprüft; Verbesserungen werden abgeleitet."]
+ ],
+ example:"Eine Gruppe plant einen bewegungsfreundlichen Pausenhof. Sie berücksichtigt Sicherheitsaspekte, Bewegungsangebote, Materialeigenschaften, Kosten und die Bedürfnisse verschiedener Schülerinnen und Schüler.",
+ takeaway:"Guter Transfer verbindet fachliches Wissen mit einer neuen Handlungssituation und einer begründeten Lösung.",
+ questions:[
+  {q:"Welche Aufgabe fördert Transfer besonders?",a:["Nenne fünf Fachbegriffe ohne Zusammenhang.","Wähle für eine neue Problemstellung eine Lösung und begründe sie mit Fachwissen.","Schreibe einen Text ab."],c:1,e:"Die Aufgabe verlangt, Wissen in einer neuen Situation auszuwählen und anzuwenden."},
+  {q:"Woran erkennt man eine fachlich begründete Entscheidung?",a:["An einer nachvollziehbaren Begründung mit Kriterien und Fachwissen.","Daran, dass sie besonders schnell getroffen wurde.","Daran, dass alle dieselbe Meinung haben."],c:0,e:"Eine Begründung macht sichtbar, welche fachlichen Kriterien zur Entscheidung geführt haben."},
+  {q:"Warum ist Reflexion wichtig?",a:["Sie ersetzt das praktische Handeln vollständig.","Sie hilft, Vorgehen und Ergebnis zu prüfen und Verbesserungen abzuleiten.","Sie dient nur dazu, Zeit zu füllen."],c:1,e:"Reflexion unterstützt die Überprüfung und Weiterentwicklung des eigenen Handelns."}
+ ]
+}
+];
+
+let current=0, progress=loadProgress(), points=Number(localStorage.getItem("ews_points")||0);
+let quizIndex=0, quizCorrect=0, selectedLeft=null, matched=[];
+function loadProgress(){try{return JSON.parse(localStorage.getItem("ews_progress")||"[]")}catch(e){return[]}}
+function save(){localStorage.setItem("ews_progress",JSON.stringify(progress));localStorage.setItem("ews_points",String(points));updateProgress()}
+function updateProgress(){
+ const n=progress.length,p=Math.round(n/modules.length*100);
+ document.getElementById("progressText").textContent=n+" von "+modules.length+" Modulen";
+ document.getElementById("progressPercent").textContent=p+" %";
+ document.getElementById("progressFill").style.width=p+"%";
+ document.getElementById("scoreTop").textContent=points+" Punkte";
+}
+function nav(){
+ const el=document.getElementById("navigation");el.innerHTML="";
+ modules.forEach((m,i)=>{
+  const b=document.createElement("button");b.className="nav-btn"+(i===current?" active":"");
+  b.innerHTML='<span class="nav-num">'+String(i+1).padStart(2,"0")+'</span><span>'+m.short+'</span>'+(progress.includes(m.id)?'<span style="margin-left:auto;color:#26734f">✓</span>':"");
+  b.addEventListener("click",()=>show(i));el.appendChild(b);
+ });
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function show(i){
+ current=i;quizIndex=0;quizCorrect=0;selectedLeft=null;matched=[];
+ nav();updateProgress();
+ const m=modules[i], c=document.getElementById("content");
+ document.getElementById("crumb").textContent="LERNMODUL "+String(i+1).padStart(2,"0")+" / "+String(modules.length).padStart(2,"0");
+ let learn=m.learn.map(x=>'<div style="margin:0 0 15px"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>').join("");
+ c.innerHTML='<div class="kicker">Lerneinheit · '+esc(m.duration)+'</div><h1>'+esc(m.title)+'</h1><p class="lead">'+esc(m.intro)+'</p><div class="meta"><span class="tag">Kurz erklärt</span><span class="tag">'+(m.type==="match"?"Zuordnungsspiel":"Multiple Choice")+'</span><span class="tag">LehrplanPLUS Bayern</span></div><section class="panel"><h2>Das solltest du wissen</h2>'+learn+'</section><section class="panel soft"><h3>Beispiel aus dem Unterricht</h3><p>'+esc(m.example)+'</p></section><div class="callout"><strong>Merke:</strong> '+esc(m.takeaway)+'</div><div class="actions"><button class="primary" id="startGame">Lernspiel starten →</button><span class="tag">Danach erhältst du direktes Feedback.</span></div><div id="game"></div>';
+ document.getElementById("startGame").addEventListener("click",()=>startGame());
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function startGame(){
+ const m=modules[current];const g=document.getElementById("game");
+ if(m.type==="match")renderMatch(g,m);else renderQuiz(g,m);
+ g.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderQuiz(g,m){
+ quizIndex=0;quizCorrect=0;
+ drawQuestion(g,m);
+}
+function drawQuestion(g,m){
+ if(quizIndex>=m.questions.length){finishGame(g,m,quizCorrect,m.questions.length);return}
+ const q=m.questions[quizIndex];
+ g.innerHTML='<section class="panel" style="margin-top:25px"><div class="quiz-head"><span>WISSENSCHECK</span><span>Frage '+(quizIndex+1)+' von '+m.questions.length+'</span></div><div class="progress-line"><div class="progress-fill" style="width:'+((quizIndex)/m.questions.length*100)+'%"></div></div><p class="question">'+esc(q.q)+'</p><div class="answers">'+q.a.map((a,j)=>'<button class="answer" data-answer="'+j+'">'+esc(a)+'</button>').join("")+'</div><div class="feedback" id="feedback"></div><div class="actions"><button class="primary" id="next" style="display:none">Weiter →</button></div></section>';
+ g.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{
+  if(g.querySelector("[data-answer]:disabled"))return;
+  const chosen=Number(b.dataset.answer),ok=chosen===q.c;
+  g.querySelectorAll("[data-answer]").forEach((x,j)=>{x.disabled=true;if(j===q.c)x.classList.add("correct");else if(j===chosen)x.classList.add("wrong")});
+  if(ok){quizCorrect++;points+=10;save()}
+  const f=g.querySelector("#feedback");f.className="feedback show "+(ok?"good":"bad");f.innerHTML=(ok?"Richtig. ":"Noch nicht richtig. ") + esc(q.e);
+  g.querySelector("#next").style.display="inline-block";
+ }));
+ g.querySelector("#next").addEventListener("click",()=>{quizIndex++;drawQuestion(g,m)});
+}
+function renderMatch(g,m){
+ selectedLeft=null;matched=[];
+ const right=m.pairs.map(x=>x[1]).sort(()=>Math.random()-.5);
+ g.innerHTML='<section class="panel" style="margin-top:25px"><div class="quiz-head"><span>ZUORDNUNGSSPIEL</span><span id="matchCount">0 von '+m.pairs.length+' Paaren</span></div><p class="question">Ordne jeden Begriff der passenden Beschreibung zu.</p><p style="font-size:13px;color:var(--muted);margin-top:-8px">Wähle links einen Begriff und danach rechts die passende Erklärung.</p><div class="match-grid"><div class="match-col" id="leftCol">'+m.pairs.map((x,i)=>'<button class="match-item" data-left="'+i+'">'+esc(x[0])+'</button>').join("")+'</div><div class="match-col" id="rightCol">'+right.map((x,i)=>'<button class="match-item" data-right="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div></div><div class="match-status" id="matchStatus" aria-live="polite">Noch keine Zuordnung ausgewählt.</div></section>';
+ g.querySelectorAll("[data-left]").forEach(b=>b.addEventListener("click",()=>{
+  if(b.disabled)return;
+  g.querySelectorAll("[data-left]").forEach(x=>x.classList.remove("selected"));
+  b.classList.add("selected");selectedLeft=Number(b.dataset.left);
+  g.querySelector("#matchStatus").textContent="Jetzt die passende Beschreibung auswählen.";
+ }));
+ g.querySelectorAll("[data-right]").forEach(b=>b.addEventListener("click",()=>{
+  if(selectedLeft===null||b.disabled)return;
+  const expected=m.pairs[selectedLeft][1],chosen=b.dataset.right;
+  if(chosen===expected){
+   const lb=g.querySelector('[data-left="'+selectedLeft+'"]');lb.disabled=true;lb.classList.remove("selected");lb.classList.add("done");b.disabled=true;b.classList.add("done");
+   matched.push(selectedLeft);points+=10;save();
+   g.querySelector("#matchStatus").textContent="Richtig zugeordnet. Gut gemacht!";
+   g.querySelector("#matchCount").textContent=matched.length+" von "+m.pairs.length+" Paaren";
+   if(matched.length===m.pairs.length)finishGame(g,m,matched.length,m.pairs.length);
+  }else{
+   g.querySelector("#matchStatus").textContent="Das passt noch nicht. Lies die Beschreibung genau und versuche es erneut.";
+   b.animate([{transform:"translateX(0)"},{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],{duration:180});
+  }
+  selectedLeft=null;
+ }));
+}
+function finishGame(g,m,correct,total){
+ const pct=Math.round(correct/total*100);
+ const box=document.createElement("section");box.className="finish show";
+ box.innerHTML='<strong>Modul abgeschlossen</strong><h2 style="margin:5px 0 3px">'+correct+' von '+total+' richtig</h2><p style="margin:0;color:#466151">'+(pct===100?"Perfekt – alle Aufgaben richtig gelöst.":pct>=60?"Gut gemacht. Wiederhole die Lerneinheit, um dein Wissen zu festigen.":"Schau dir die Merkpunkte noch einmal an und starte einen neuen Versuch.")+'</p><div class="actions"><button class="primary" id="nextModule">'+(current<modules.length-1?"Nächstes Modul →":"Lernpfad erneut ansehen")+'</button><button class="secondary" id="repeat">Einheit wiederholen</button></div>';
+ g.appendChild(box);
+ if(!progress.includes(m.id))progress.push(m.id);
+ save();nav();
+ box.querySelector("#nextModule").addEventListener("click",()=>show((current+1)%modules.length));
+ box.querySelector("#repeat").addEventListener("click",()=>show(current));
+}
+nav();updateProgress();show(0);
+</script>
+</body>
+</html>
