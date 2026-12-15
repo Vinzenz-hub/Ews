@@ -36,7 +36,7 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.04em;margin:
 .feedback{margin-top:13px;padding:12px 14px;border-radius:9px;background:var(--soft);font-size:14px;display:none}.feedback.show{display:block}.feedback.good{background:#eff8f2;color:#155d39}.feedback.bad{background:#fff4f3;color:#8f302b}
 .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.match-col{display:grid;gap:8px}.match-item{border:1px solid var(--line);border-radius:9px;padding:11px 12px;text-align:left;background:white;font-size:14px;min-height:52px}.match-item.selected{border-color:var(--accent);background:var(--accent-soft)}.match-item.done{border-color:#b8d5c3;background:#f1f8f3;color:#356349}.match-item:disabled{cursor:default}
 .match-status{font-size:13px;color:var(--muted);margin-top:12px}
-.finish{display:none;margin-top:22px;border:1px solid #cfe2d5;background:#f2f8f4;border-radius:12px;padding:18px}.finish.show{display:block}.finish strong{color:var(--good)}
+.finish{display:none;margin-top:22px;border:1px solid #cfe2d5;background:#f2f8f4;border-radius:12px;padding:18px}.finish.show{display:block}.finish strong{color:var(--good)}\n.editor-box{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);padding:20px}.editor-box textarea{width:100%;min-height:320px;border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);resize:vertical}.editor-help{font-size:13px;color:var(--muted);margin:5px 0 12px}
 footer{margin-top:55px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:#7a858e}
 .mobile-head{display:none}
 @media(max-width:760px){.shell{display:block}aside{position:relative;height:auto;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}.brand-sub{margin-bottom:13px}.nav-label{display:none}nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav-btn{white-space:nowrap;flex:0 0 auto;padding:8px 10px}.nav-num{display:none}.side-bottom{display:none}main{padding:30px 19px 55px}.topline{margin-bottom:28px}.panel{padding:18px}.match-grid{gap:9px}.match-item{font-size:12px;padding:9px 8px}}
@@ -57,7 +57,7 @@ footer{margin-top:55px;padding-top:18px;border-top:1px solid var(--line);font-si
   </div>
 </aside>
 <main>
-  <div class="topline"><span id="crumb">DEIN LERNPFAD</span><span id="scoreTop">0 Punkte</span></div>
+  <div class="topline"><span id="crumb">DEIN LERNPFAD</span><span style="display:flex;align-items:center;gap:14px"><span id="scoreTop">0 Punkte</span><button class="secondary" id="editModuleBtn" type="button">Inhalte bearbeiten</button></span></div>
   <div id="content" aria-live="polite"></div>
   <footer>
     Fachliche Grundlage: LehrplanPLUS Bayern – Fachprofile Technik, Sport sowie Wirtschaft und Kommunikation.
@@ -264,6 +264,25 @@ function finishGame(g,m,correct,total){
  save();nav();
  box.querySelector("#nextModule").addEventListener("click",()=>show((current+1)%modules.length));
  box.querySelector("#repeat").addEventListener("click",()=>show(current));
+}
+document.getElementById("editModuleBtn").addEventListener("click",editCurrentModule);
+function editCurrentModule(){
+ const m=modules[current];let host=document.getElementById("moduleEditor");
+ if(!host){host=document.createElement("section");host.id="moduleEditor";host.className="editor-box";document.getElementById("content").appendChild(host)}
+ const editable={title:m.title,short:m.short,duration:m.duration,type:m.type,intro:m.intro,learn:m.learn,example:m.example,takeaway:m.takeaway};
+ if(m.type==="quiz")editable.questions=m.questions;else editable.pairs=m.pairs;
+ host.innerHTML='<h2 style="margin:0 0 5px">Lerninhalt bearbeiten</h2><p class="editor-help">Bearbeite die Inhalte dieses Moduls im JSON-Format. Änderungen werden auf diesem Gerät gespeichert. Für Multiple Choice: Fragen mit drei Antwortmöglichkeiten und dem Index der richtigen Antwort (0–2). Für Zuordnungen: Begriff-Erklärungs-Paare.</p><textarea id="moduleJson" spellcheck="false" aria-label="Modulinhalte als JSON"></textarea><div class="actions"><button class="primary" id="saveModule">Änderungen speichern</button><button class="secondary" id="cancelModule">Schließen</button><span id="editorStatus" class="editor-help"></span></div>';
+ host.querySelector("#moduleJson").value=JSON.stringify(editable,null,2);
+ host.querySelector("#saveModule").addEventListener("click",()=>{
+  try{const data=JSON.parse(host.querySelector("#moduleJson").value);
+   if(!data.title||!data.intro||!Array.isArray(data.learn)||!data.learn.length||!data.example||!data.takeaway)throw new Error("Bitte Titel, Einleitung, Lerninhalte, Beispiel und Merksatz ausfüllen.");
+   if(data.type==="quiz"&&(!Array.isArray(data.questions)||!data.questions.length||data.questions.some(q=>!q.q||!Array.isArray(q.a)||q.a.length<2||!Number.isInteger(q.c)||q.c<0||q.c>=q.a.length)))throw new Error("Die Quizfragen oder die Lösungsauswahl sind nicht korrekt.");
+   if(data.type==="match"&&(!Array.isArray(data.pairs)||!data.pairs.length||data.pairs.some(p=>!Array.isArray(p)||p.length!==2)))throw new Error("Die Zuordnungspaare sind nicht korrekt.");
+   Object.assign(m,data);const all={};modules.forEach(x=>{const o={title:x.title,short:x.short,duration:x.duration,type:x.type,intro:x.intro,learn:x.learn,example:x.example,takeaway:x.takeaway};if(x.type==="quiz")o.questions=x.questions;else o.pairs=x.pairs;all[x.id]=o});localStorage.setItem("ews_custom_modules",JSON.stringify(all));show(current);
+  }catch(err){host.querySelector("#editorStatus").textContent=err.message;}
+ });
+ host.querySelector("#cancelModule").addEventListener("click",()=>host.remove());
+ host.scrollIntoView({behavior:"smooth",block:"start"});
 }
 nav();updateProgress();show(0);
 </script>
