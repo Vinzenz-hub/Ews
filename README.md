@@ -9,6 +9,7 @@ Eine minimalistische, interaktive Lernwebseite zur Sachkompetenz in den Fächern
 - Begriff-Zuordnungsaufgaben
 - Punkte- und Fortschrittsanzeige
 - Speicherung des Lernstands lokal im Browser
+- Bearbeitungsmodus: Über **Inhalte bearbeiten** lassen sich Lerntexte, Beispiele, Merksätze, Quizfragen und Zuordnungen als JSON anpassen; Änderungen werden lokal im Browser gespeichert
 - Responsive Darstellung für Desktop, Tablet und Smartphone
 - Keine Installation, kein Framework und kein Backend erforderlich
 
