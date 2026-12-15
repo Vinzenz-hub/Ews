@@ -207,6 +207,12 @@ footer{margin-top:62px;padding-top:24px;line-height:1.9}
 .basket-arena .basket-visual{position:absolute;left:50%;bottom:22px;margin:0;transform:translateX(-50%);transition:left .07s linear;z-index:3;pointer-events:none;user-select:none}
 .basket-arena .basket-feedback{position:absolute;bottom:5px;left:10px;right:10px;z-index:4;font-size:12px;pointer-events:none}
 @keyframes wordFall{from{top:22px;opacity:1}to{top:68%;opacity:.95}}
+
+/* Sichtbare Rückmeldung für jede Entscheidung beim Korbfangen */
+.basket-result{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.65);z-index:8;font-size:clamp(76px,13vw,132px);font-weight:900;line-height:1;opacity:0;pointer-events:none;text-shadow:0 5px 18px rgba(0,0,0,.16);transition:opacity .15s ease,transform .15s ease}
+.basket-result.is-correct,.basket-result.is-wrong{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.basket-result.is-correct{color:#168447}
+.basket-result.is-wrong{color:#dc2626}
 </style>
 </head>
 <body>
@@ -458,15 +464,15 @@ function renderBasket(g,m){
  };
  let deck=(bank[m.id]||bank.grundlagen).map(x=>({word:x[0],good:!!x[1]})).sort(()=>Math.random()-.5);
  let index=0,correct=0,answered=false,clock=null,basketX=50,wordX=50,finished=false;
- g.innerHTML='<section class="panel basket-panel"><div class="quiz-head"><span>🧺 KORBFANGEN</span><span id="basketRound">Begriff 1 / '+deck.length+'</span></div><div class="basket-topic"><span class="kicker">DEIN ÜBERTHEMA</span><h2>'+esc(m.title)+'</h2><p>Bewege den Korb mit der Maus nach links und rechts. Fange passende Begriffe und weiche unpassenden aus.</p></div><div class="basket-arena" id="basketArena" tabindex="0" aria-label="Spielfeld: Maus nach links und rechts bewegen, um den Korb zu steuern"><div class="basket-score" id="basketScore">0 Punkte</div><div class="falling-word" id="fallingWord">Startklar?</div><div class="basket-visual" id="basketVisual" aria-hidden="true">🧺</div><div class="basket-feedback" id="basketFeedback" aria-live="polite">Bewege den Korb mit der Maus.</div></div><p class="basket-hint">Steuerung: Maus bewegen oder auf dem Touchscreen mit dem Finger über das Spielfeld fahren. Der Begriff wird am unteren Rand automatisch gefangen oder fällt vorbei.</p><div class="actions"><button class="primary" id="basketStart">Spiel starten →</button></div></section>';
- const arena=g.querySelector("#basketArena"),word=g.querySelector("#fallingWord"),basket=g.querySelector("#basketVisual"),feedback=g.querySelector("#basketFeedback"),startBtn=g.querySelector("#basketStart");
+ g.innerHTML='<section class="panel basket-panel"><div class="quiz-head"><span>🧺 KORBFANGEN</span><span id="basketRound">Begriff 1 / '+deck.length+'</span></div><div class="basket-topic"><span class="kicker">DEIN ÜBERTHEMA</span><h2>'+esc(m.title)+'</h2><p>Bewege den Korb mit der Maus nach links und rechts. Fange passende Begriffe und weiche unpassenden aus.</p></div><div class="basket-arena" id="basketArena" tabindex="0" aria-label="Spielfeld: Maus nach links und rechts bewegen, um den Korb zu steuern"><div class="basket-score" id="basketScore">0 Punkte</div><div class="falling-word" id="fallingWord">Startklar?</div><div class="basket-visual" id="basketVisual" aria-hidden="true">🧺</div><div class="basket-feedback" id="basketFeedback" aria-live="polite">Bewege den Korb mit der Maus.</div><div class="basket-result" id="basketResult" aria-live="assertive" aria-atomic="true"></div></div><p class="basket-hint">Steuerung: Maus bewegen oder auf dem Touchscreen mit dem Finger über das Spielfeld fahren. Der Begriff wird am unteren Rand automatisch gefangen oder fällt vorbei.</p><div class="actions"><button class="primary" id="basketStart">Spiel starten →</button></div></section>';
+ const arena=g.querySelector("#basketArena"),word=g.querySelector("#fallingWord"),basket=g.querySelector("#basketVisual"),feedback=g.querySelector("#basketFeedback"),result=g.querySelector("#basketResult"),startBtn=g.querySelector("#basketStart");
  function moveBasket(e){const r=arena.getBoundingClientRect();basketX=Math.max(9,Math.min(91,((e.clientX-r.left)/r.width)*100));basket.style.left=basketX+"%";basket.style.transform="translateX(-50%)"}
  arena.addEventListener("pointermove",moveBasket);
  arena.addEventListener("pointerdown",moveBasket);
  function update(){g.querySelector("#basketScore").textContent=(correct*10)+" Punkte";g.querySelector("#basketRound").textContent="Begriff "+Math.min(index+1,deck.length)+" / "+deck.length}
  function next(){
   if(index>=deck.length||finished){if(!finished){finished=true;finishGame(g,m,correct,deck.length)}return}
-  answered=false;wordX=12+Math.random()*76;word.style.left=wordX+"%";word.style.transform="translateX(-50%)";
+  answered=false;result.textContent="";result.className="basket-result";wordX=12+Math.random()*76;word.style.left=wordX+"%";word.style.transform="translateX(-50%)";
   word.textContent=deck[index].word;word.classList.remove("falling","caught","missed");void word.offsetWidth;word.classList.add("falling");
   feedback.textContent="Fahre mit dem Korb unter einen passenden Begriff.";startBtn.style.display="none";update();
   clock=setTimeout(()=>decide(Math.abs(basketX-wordX)<13,true),3200);
@@ -474,8 +480,8 @@ function renderBasket(g,m){
  function decide(caught,timeout=false){
   if(answered||finished)return;answered=true;clearTimeout(clock);
   const item=deck[index],right=caught===item.good;
-  if(right){correct++;points+=10;feedback.textContent=caught?"Gefangen! Der Begriff passt. +10 Punkte.":"Gut ausgewichen! Der Begriff passt nicht. +10 Punkte."}
-  else{feedback.textContent=caught?"Gefangen – aber der Begriff passt nicht zum Überthema.":"Der passende Begriff ist vorbeigefallen. Versuche, den Korb darunter zu bewegen."}
+  if(right){correct++;points+=10;result.textContent="✓";result.classList.add("is-correct");feedback.textContent=caught?"Richtig gefangen! Der Begriff passt. +10 Punkte.":"Richtig ausgewichen! Der Begriff gehört nicht dazu. +10 Punkte."}
+  else{result.textContent="✕";result.classList.add("is-wrong");feedback.textContent=caught?"Falsch gefangen! Der Begriff passt nicht zum Überthema.":"Falsch! Der passende Begriff ist vorbeigefallen."}
   word.classList.add(caught?"caught":"missed");save();update();index++;
   setTimeout(()=>{if(index<deck.length)next();else{finished=true;feedback.textContent="Runde beendet!";finishGame(g,m,correct,deck.length)}},900);
  }
