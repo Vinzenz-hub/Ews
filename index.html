@@ -6,42 +6,51 @@
 <meta name="theme-color" content="#ffffff">
 <title>Sachkompetenz – Lernraum</title>
 <style>
-:root{--ink:#17212b;--muted:#66727e;--line:#e6eaee;--soft:#f5f7f8;--accent:#245b49;--accent-soft:#eaf2ee;--good:#176b43;--bad:#a43b35;--radius:14px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:16px/1.58 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{--ink:#171717;--muted:#737373;--line:#e8e8e8;--soft:#f7f7f7;--accent:#25634b;--accent-soft:#edf5f0;--good:#176b43;--bad:#a43b35;--radius:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:15px/1.6 Arial,Helvetica,sans-serif}
 button{font:inherit;cursor:pointer}a{color:var(--accent)}
-.shell{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
-aside{border-right:1px solid var(--line);padding:28px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:#fff}
-.brand{font-size:15px;font-weight:750;letter-spacing:.02em;margin:0 10px 5px}.brand-sub{font-size:12px;color:var(--muted);margin:0 10px 28px}
-.nav-label{font-size:10px;font-weight:750;color:#89939c;text-transform:uppercase;letter-spacing:.12em;margin:0 10px 9px}
-nav{display:grid;gap:5px}.nav-btn{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;color:#45515c;font-size:14px;display:flex;align-items:center;gap:11px}
-.nav-btn:hover{background:var(--soft)}.nav-btn.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
-.nav-num{font-size:11px;color:#89939c;width:18px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 10px 0;color:var(--muted);font-size:12px}
-.progress-line{height:5px;background:#edf0f2;border-radius:10px;overflow:hidden;margin:9px 0 5px}.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s}
-main{width:min(920px,100%);padding:48px clamp(22px,6vw,84px) 80px;margin:0 auto}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:42px;color:var(--muted);font-size:13px}
-.kicker{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);margin-bottom:10px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.04em;margin:0 0 14px;font-weight:760}
-.lead{font-size:18px;line-height:1.55;color:#53616d;max-width:720px;margin:0 0 30px}
-.meta{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 34px}.tag{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:#5f6b75}
-.panel{border:1px solid var(--line);border-radius:var(--radius);padding:23px 25px;margin:18px 0;background:#fff}
-.panel.soft{background:var(--soft);border-color:transparent}.panel h2{font-size:19px;letter-spacing:-.02em;margin:0 0 10px}.panel h3{font-size:15px;margin:0 0 7px}.panel p{margin:7px 0;color:#46535e}.panel ul{margin:9px 0 0;padding-left:21px;color:#46535e}.panel li{margin:5px 0}
-.callout{border-left:3px solid var(--accent);padding:10px 15px;background:var(--accent-soft);border-radius:0 9px 9px 0;margin:17px 0;color:#294c3d}
-.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:27px}
-.primary,.secondary{border-radius:10px;padding:10px 17px;border:1px solid var(--accent);font-weight:650;font-size:14px}
+.shell{min-height:100vh;display:grid;grid-template-columns:230px minmax(0,1fr)}
+aside{border-right:1px solid var(--line);padding:25px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:#fff}
+.brand{font-size:13px;font-weight:700;letter-spacing:.03em;margin:0 9px 4px}.brand-sub{font-size:12px;color:var(--muted);margin:0 9px 26px}
+.nav-label{font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.12em;margin:0 9px 8px}
+nav{display:grid;gap:3px}.nav-btn{border:0;background:transparent;text-align:left;padding:9px 10px;border-radius:7px;color:#555;font-size:13px;display:flex;align-items:center;gap:10px}
+.nav-btn:hover{background:#f7f7f7}.nav-btn.active{background:#f0f5f1;color:var(--accent);font-weight:700}
+.nav-num{font-size:10px;color:#999;width:18px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 9px 0;color:var(--muted);font-size:11px}
+.progress-line{height:4px;background:#eee;border-radius:9px;overflow:hidden;margin:8px 0 5px}.progress-fill{height:100%;width:0;background:var(--accent);transition:width .25s}
+main{width:min(900px,100%);padding:42px clamp(20px,6vw,78px) 70px;margin:0 auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:42px;color:var(--muted);font-size:12px}
+.kicker{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:10px}
+h1{font-size:clamp(29px,4.6vw,42px);line-height:1.15;letter-spacing:-.035em;margin:0 0 13px;font-weight:700}
+.lead{font-size:17px;line-height:1.55;color:#666;max-width:700px;margin:0 0 27px}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 28px}.tag{border:1px solid var(--line);border-radius:5px;padding:3px 8px;font-size:11px;color:#666}
+.panel{border:1px solid var(--line);border-radius:var(--radius);padding:21px 23px;margin:16px 0;background:#fff}
+.panel.soft{background:#fafafa;border-color:transparent}.panel h2{font-size:18px;margin:0 0 10px}.panel h3{font-size:14px;margin:0 0 6px}.panel p{margin:6px 0;color:#555}.panel ul{margin:8px 0 0;padding-left:20px;color:#555}.panel li{margin:4px 0}
+.callout{border-left:2px solid var(--accent);padding:9px 13px;background:#f7faf8;border-radius:0 6px 6px 0;margin:16px 0;color:#355445}
+.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:23px}
+.primary,.secondary{border-radius:6px;padding:9px 14px;border:1px solid var(--accent);font-weight:700;font-size:13px}
 .primary{background:var(--accent);color:white}.primary:hover{background:#194735}.secondary{background:white;color:var(--accent)}.secondary:hover{background:var(--accent-soft)}
-.quiz-head{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:12px;margin-bottom:12px}
-.question{font-size:20px;line-height:1.4;font-weight:700;margin:0 0 17px}
-.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);background:#fff;text-align:left;border-radius:10px;padding:12px 14px;color:#26333d;transition:.15s}
-.answer:hover:not(:disabled){border-color:#9bb8a9;background:#f8fbf9}.answer.correct{border-color:#8bbca0;background:#eff8f2;color:#155d39}.answer.wrong{border-color:#d6a09b;background:#fff4f3;color:#8f302b}.answer:disabled{cursor:default}
-.feedback{margin-top:13px;padding:12px 14px;border-radius:9px;background:var(--soft);font-size:14px;display:none}.feedback.show{display:block}.feedback.good{background:#eff8f2;color:#155d39}.feedback.bad{background:#fff4f3;color:#8f302b}
-.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.match-col{display:grid;gap:8px}.match-item{border:1px solid var(--line);border-radius:9px;padding:11px 12px;text-align:left;background:white;font-size:14px;min-height:52px}.match-item.selected{border-color:var(--accent);background:var(--accent-soft)}.match-item.done{border-color:#b8d5c3;background:#f1f8f3;color:#356349}.match-item:disabled{cursor:default}
-.match-status{font-size:13px;color:var(--muted);margin-top:12px}
-.finish{display:none;margin-top:22px;border:1px solid #cfe2d5;background:#f2f8f4;border-radius:12px;padding:18px}.finish.show{display:block}.finish strong{color:var(--good)}
-.editor-box{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);padding:20px}.editor-box textarea{width:100%;min-height:320px;border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);resize:vertical}.editor-help{font-size:13px;color:var(--muted);margin:5px 0 12px}
-footer{margin-top:55px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:#7a858e}
-.mobile-head{display:none}
-@media(max-width:760px){.shell{display:block}aside{position:relative;height:auto;padding:14px 16px;border-right:0;border-bottom:1px solid var(--line)}.brand-sub{margin-bottom:13px}.nav-label{display:none}nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav-btn{white-space:nowrap;flex:0 0 auto;padding:8px 10px}.nav-num{display:none}.side-bottom{display:none}main{padding:30px 19px 55px}.topline{margin-bottom:28px}.panel{padding:18px}.match-grid{gap:9px}.match-item{font-size:12px;padding:9px 8px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+.quiz-head{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:11px;margin-bottom:12px}
+.question{font-size:19px;line-height:1.4;font-weight:700;margin:0 0 17px}
+.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);background:#fff;text-align:left;border-radius:7px;padding:13px 14px;color:#292929;display:flex;align-items:center;gap:12px;transition:border-color .18s,background .18s,transform .18s;animation:rise .28s both}
+.answer:nth-child(2){animation-delay:.04s}.answer:nth-child(3){animation-delay:.08s}.answer:nth-child(4){animation-delay:.12s}
+.answer:hover:not(:disabled){border-color:#9bb8a9;background:#fbfdfb;transform:translateY(-1px)}
+.answer-key{width:25px;height:25px;flex:0 0 25px;border:1px solid #e5e5e5;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#777;font-weight:700}
+.answer.correct{border-color:#8bbca0;background:#f0f8f2;color:#155d39}.answer.correct .answer-key{background:#dcefe2;border-color:#b9d9c4;color:#155d39}
+.answer.wrong{border-color:#d6a09b;background:#fff5f4;color:#8f302b}.answer.wrong .answer-key{border-color:#e4b7b2;color:#8f302b}
+.answer:disabled{cursor:default}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:7px;background:var(--soft);font-size:13px;display:none;animation:rise .2s}.feedback.show{display:block}.feedback.good{background:#f0f8f2;color:#155d39}.feedback.bad{background:#fff5f4;color:#8f302b}
+.quiz-progress{display:flex;gap:5px;margin:0 0 18px}.quiz-step{height:4px;flex:1;background:#eee;border-radius:8px}.quiz-step.done{background:var(--accent)}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.match-col{display:grid;gap:8px;align-content:start}.match-col-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#888;font-weight:700;margin-bottom:2px}
+.match-item{border:1px solid var(--line);border-radius:7px;padding:12px;text-align:left;background:white;font-size:13px;min-height:54px;transition:.16s;touch-action:manipulation}
+.match-item:hover:not(:disabled){border-color:#a9c2b2;background:#fbfdfb}.match-item.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}.match-item.done{border-color:#b8d5c3;background:#f1f8f3;color:#356349}.match-item:disabled{cursor:default}
+.match-item.dragging{opacity:.45}.match-item.drop-target{border:1px dashed var(--accent);background:#f6faf7}
+.match-status{font-size:12px;color:var(--muted);margin-top:14px;min-height:20px}
+.finish{display:none;margin-top:20px;border:1px solid #d6e7dc;background:#f6faf7;border-radius:9px;padding:17px}.finish.show{display:block;animation:rise .25s}.finish strong{color:var(--good)}
+.editor-box{margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);padding:20px}.editor-box textarea{width:100%;min-height:320px;border:1px solid var(--line);border-radius:7px;padding:12px;font:13px/1.5 monospace;color:var(--ink);resize:vertical}.editor-help{font-size:12px;color:var(--muted);margin:5px 0 12px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:#888}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.shell{display:block}aside{position:relative;height:auto;padding:13px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand-sub{margin-bottom:12px}.nav-label{display:none}nav{display:flex;overflow-x:auto;padding-bottom:2px}.nav-btn{white-space:nowrap;flex:0 0 auto;padding:8px 9px}.nav-num{display:none}.side-bottom{display:none}main{padding:27px 17px 48px}.topline{margin-bottom:27px}.panel{padding:17px}.match-grid{gap:9px}.match-item{font-size:12px;padding:10px 8px;min-height:60px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -215,48 +224,22 @@ function startGame(){
  g.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function renderQuiz(g,m){
- quizIndex=0;quizCorrect=0;
- drawQuestion(g,m);
+ quizIndex=0;quizCorrect=0;drawQuestion(g,m);
 }
 function drawQuestion(g,m){
  if(quizIndex>=m.questions.length){finishGame(g,m,quizCorrect,m.questions.length);return}
- const q=m.questions[quizIndex];
- g.innerHTML='<section class="panel" style="margin-top:25px"><div class="quiz-head"><span>WISSENSCHECK</span><span>Frage '+(quizIndex+1)+' von '+m.questions.length+'</span></div><div class="progress-line"><div class="progress-fill" style="width:'+((quizIndex)/m.questions.length*100)+'%"></div></div><p class="question">'+esc(q.q)+'</p><div class="answers">'+q.a.map((a,j)=>'<button class="answer" data-answer="'+j+'">'+esc(a)+'</button>').join("")+'</div><div class="feedback" id="feedback"></div><div class="actions"><button class="primary" id="next" style="display:none">Weiter →</button></div></section>';
+ const q=m.questions[quizIndex],letters=["A","B","C","D"];
+ g.innerHTML='<section class="panel" style="margin-top:25px"><div class="quiz-head"><span>WISSENSCHECK</span><span>Frage '+(quizIndex+1)+' / '+m.questions.length+'</span></div><div class="quiz-progress">'+m.questions.map((_,i)=>'<span class="quiz-step '+(i<=quizIndex?'done':'')+'"></span>').join('')+'</div><p class="question">'+esc(q.q)+'</p><div class="answers">'+q.a.map((a,j)=>'<button class="answer" data-answer="'+j+'"><span class="answer-key">'+letters[j]+'</span><span>'+esc(a)+'</span></button>').join('')+'</div><div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="primary" id="next" style="display:none">Nächste Frage →</button></div></section>';
  g.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{
   if(g.querySelector("[data-answer]:disabled"))return;
   const chosen=Number(b.dataset.answer),ok=chosen===q.c;
   g.querySelectorAll("[data-answer]").forEach((x,j)=>{x.disabled=true;if(j===q.c)x.classList.add("correct");else if(j===chosen)x.classList.add("wrong")});
   if(ok){quizCorrect++;points+=10;save()}
-  const f=g.querySelector("#feedback");f.className="feedback show "+(ok?"good":"bad");f.innerHTML=(ok?"Richtig. ":"Noch nicht richtig. ") + esc(q.e);
-  g.querySelector("#next").style.display="inline-block";
+  const f=g.querySelector("#feedback");f.className="feedback show "+(ok?"good":"bad");
+  f.innerHTML='<strong>'+(ok?"Richtig! +10 Punkte":"Nicht ganz – richtige Antwort: "+letters[q.c])+'</strong><br>'+esc(q.e);
+  const next=g.querySelector("#next");next.style.display="inline-block";next.textContent=quizIndex===m.questions.length-1?"Ergebnis anzeigen →":"Nächste Frage →";
  }));
- g.querySelector("#next").addEventListener("click",()=>{quizIndex++;drawQuestion(g,m)});
-}
-function renderMatch(g,m){
- selectedLeft=null;matched=[];
- const right=m.pairs.map(x=>x[1]).sort(()=>Math.random()-.5);
- g.innerHTML='<section class="panel" style="margin-top:25px"><div class="quiz-head"><span>ZUORDNUNGSSPIEL</span><span id="matchCount">0 von '+m.pairs.length+' Paaren</span></div><p class="question">Ordne jeden Begriff der passenden Beschreibung zu.</p><p style="font-size:13px;color:var(--muted);margin-top:-8px">Wähle links einen Begriff und danach rechts die passende Erklärung.</p><div class="match-grid"><div class="match-col" id="leftCol">'+m.pairs.map((x,i)=>'<button class="match-item" data-left="'+i+'">'+esc(x[0])+'</button>').join("")+'</div><div class="match-col" id="rightCol">'+right.map((x,i)=>'<button class="match-item" data-right="'+esc(x)+'">'+esc(x)+'</button>').join("")+'</div></div><div class="match-status" id="matchStatus" aria-live="polite">Noch keine Zuordnung ausgewählt.</div></section>';
- g.querySelectorAll("[data-left]").forEach(b=>b.addEventListener("click",()=>{
-  if(b.disabled)return;
-  g.querySelectorAll("[data-left]").forEach(x=>x.classList.remove("selected"));
-  b.classList.add("selected");selectedLeft=Number(b.dataset.left);
-  g.querySelector("#matchStatus").textContent="Jetzt die passende Beschreibung auswählen.";
- }));
- g.querySelectorAll("[data-right]").forEach(b=>b.addEventListener("click",()=>{
-  if(selectedLeft===null||b.disabled)return;
-  const expected=m.pairs[selectedLeft][1],chosen=b.dataset.right;
-  if(chosen===expected){
-   const lb=g.querySelector('[data-left="'+selectedLeft+'"]');lb.disabled=true;lb.classList.remove("selected");lb.classList.add("done");b.disabled=true;b.classList.add("done");
-   matched.push(selectedLeft);points+=10;save();
-   g.querySelector("#matchStatus").textContent="Richtig zugeordnet. Gut gemacht!";
-   g.querySelector("#matchCount").textContent=matched.length+" von "+m.pairs.length+" Paaren";
-   if(matched.length===m.pairs.length)finishGame(g,m,matched.length,m.pairs.length);
-  }else{
-   g.querySelector("#matchStatus").textContent="Das passt noch nicht. Lies die Beschreibung genau und versuche es erneut.";
-   b.animate([{transform:"translateX(0)"},{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],{duration:180});
-  }
-  selectedLeft=null;
- }));
+ g.querySelector("#next").addEventListener("click",()=>{quizIndex++;drawQuestion(g,m);g.scrollIntoView({behavior:"smooth",block:"center"})});
 }
 function finishGame(g,m,correct,total){
  const pct=Math.round(correct/total*100);
